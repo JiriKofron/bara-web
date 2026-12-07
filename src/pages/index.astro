@@ -9,12 +9,11 @@ import heroImageBodySmall from '../images/Barbora_Psenicova_stand_small.webp';
 import ContactButton from '../components/ContactButton.astro';
 import IntroSection from '../components/IntroSection.astro';
 import ServiceCards from '../components/ServiceCards.astro';
-import CodexText from '../components/CodexText.astro';
 import CarouselSection from '../components/CarouselSection.astro';
-import PriceList from '../components/PriceList.astro';
 
 const title = 'Barbora Pšenicová | Psychoterapie';
-const description = 'Hledáte ve své situaci oporu, pochopení a respekt? Velmi ráda vám je nabídnu.';
+const description =
+  'Pomáhám lidem a týmům hledat porozumění a nové možnosti v situacích, které nemají jednoduchá řešení.';
 ---
 
 <Shell title={title} description={description}>
@@ -31,10 +30,15 @@ const description = 'Hledáte ve své situaci oporu, pochopení a respekt? Velmi
         class="z-10 flex flex-col justify-center font-cinzel text-darkest-blue sm:gap-2 md:mt-24 md:gap-4 lg:mt-48 lg:gap-8"
       >
         <h1 class="text-3xl sm:text-5xl lg:text-6xl xl:text-8xl">Barbora Pšenicová</h1>
-        <div class="text-lg sm:text-2xl lg:text-3xl">Psychoterapeutka | <br/> Kandidátka na supervizorku </div>
+        <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-base leading-snug sm:text-xl lg:text-2xl">
+          <span class="whitespace-nowrap">Psychoterapeutka</span>
+          <span class="whitespace-nowrap">| Supervizorka ve výcviku</span>
+          <span class="whitespace-nowrap">| Průvodkyně týmů a organizací</span>
+        </p>
 
-        <h2 class="hidden text-2xl font-normal text-darkest-blue opacity-70 md:block">
-          Hledáte ve své situaci oporu, pochopení a respekt? Velmi ráda vám je nabídnu.
+        <h2 class="hidden text-xl font-normal text-darkest-blue opacity-70 md:block lg:text-2xl">
+          Pomáhám lidem a týmům hledat porozumění a nové možnosti v situacích, které nemají
+          jednoduchá řešení.
         </h2>
 
         <ContactButton label="Chci se setkat" to="/contact" classList="hidden md:block" />
@@ -50,7 +54,8 @@ const description = 'Hledáte ve své situaci oporu, pochopení a respekt? Velmi
       <h2
         class="z-10 flex p-4 font-cinzel text-2xl font-normal text-darkest-blue opacity-70 md:hidden"
       >
-        Hledáte ve své situaci oporu, pochopení a respekt? Velmi ráda vám je nabídnu.
+        Pomáhám lidem a týmům hledat porozumění a nové možnosti v situacích, které nemají
+        jednoduchá řešení.
       </h2>
 
       <ContactButton label="Chci se setkat" to="/contact" classList="flex md:hidden z-10" />
@@ -74,15 +79,19 @@ const description = 'Hledáte ve své situaci oporu, pochopení a respekt? Velmi
   </section>
 
   <section class="flex w-full justify-center bg-darkest-blue">
-    <CodexText />
-  </section>
-
-  <section class="flex w-full justify-center bg-darkest-blue">
     <CarouselSection />
   </section>
 
-  <section class="flex w-full justify-center bg-background-blue">
-    <PriceList />
+  <section class="flex w-full justify-center bg-background-blue px-6 py-16">
+    <p class="max-w-3xl text-center font-epilogue text-lg leading-relaxed text-darkest-blue">
+      Podrobnosti o objednávání, platbách, mlčenlivosti a ukončení spolupráce najdete v
+      <a
+        href="/podminky"
+        class="text-contract-red underline decoration-contract-red/40 underline-offset-4"
+      >
+        Podmínkách spolupráce</a
+      >.
+    </p>
   </section>
 </Shell>
 

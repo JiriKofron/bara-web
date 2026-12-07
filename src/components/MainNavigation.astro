@@ -1,36 +1,54 @@
 ---
 const navigationItems = [
-  {
-    label: 'Domů',
-    href: '/',
-  },
-  {
-    label: 'Média',
-    href: '/media',
-  },
-  {
-    label: 'O mně',
-    href: '/o-mne',
-  },
-  {
-    label: 'Kontakt',
-    href: '/contact',
-  },
+  { label: 'Domů', href: '/' },
+  { label: 'O mně', href: '/o-mne' },
+  { label: 'Psychoterapie', href: '/psychoterapie' },
+  { label: 'Supervize', href: '/supervize' },
+  { label: 'Média', href: '/media' },
+  { label: 'Ceník', href: '/cenik' },
+  { label: 'Podmínky', href: '/podminky' },
+  { label: 'Kontakt', href: '/contact' },
 ];
 
-const currentPath = Astro.url.pathname;
-const filteredItems = navigationItems.filter(item => item.href !== currentPath);
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isCurrent(href: string) {
+  const target = href.replace(/\/$/, '') || '/';
+  return currentPath === target;
+}
 ---
 
-<nav class="flex w-full px-6 py-4 text-darkest-blue" aria-label="Hlavní navigace">
-  <ul class="flex w-full items-center justify-center gap-8 md:gap-12" role="menubar">
+<nav class="flex w-full flex-col px-4 py-3 text-darkest-blue lg:px-6" aria-label="Hlavní navigace">
+  <div class="flex items-center justify-end xl:hidden">
+    <button
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      class="font-cinzel text-lg"
+    >
+      Menu
+    </button>
+  </div>
+
+  <ul
+    id="mobile-nav"
+    data-nav-menu
+    class="hidden flex-col gap-1 rounded-lg bg-background-blue/95 py-2 xl:flex xl:flex-row xl:items-center xl:justify-center xl:gap-5 xl:bg-transparent xl:py-1"
+    role="menubar"
+  >
     {
-      filteredItems.map(item => (
-        <li
-          class="font-cinzel text-lg transition-all duration-300 hover:scale-105 hover:text-contract-red md:text-xl"
-          role="none"
-        >
-          <a href={item.href} role="menuitem">
+      navigationItems.map(item => (
+        <li class="font-cinzel" role="none">
+          <a
+            href={item.href}
+            role="menuitem"
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+            class:list={[
+              'block px-4 py-2 text-base whitespace-nowrap transition-colors duration-300 hover:text-contract-red xl:px-1 xl:py-0 xl:text-lg',
+              isCurrent(item.href) && 'text-contract-red',
+            ]}
+          >
             {item.label}
           </a>
         </li>
@@ -38,3 +56,23 @@ const filteredItems = navigationItems.filter(item => item.href !== currentPath);
     }
   </ul>
 </nav>
+
+<script>
+  function setupNav() {
+    const button = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
+    if (!button || !menu || button.dataset.bound === 'true') return;
+
+    button.dataset.bound = 'true';
+    button.addEventListener('click', () => {
+      const willOpen = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      menu.classList.toggle('flex', willOpen);
+      button.setAttribute('aria-expanded', String(willOpen));
+      button.textContent = willOpen ? 'Zavřít' : 'Menu';
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupNav);
+  setupNav();
+</script>

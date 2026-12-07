@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<details
+  class="group rounded-xl border border-light-blue/70 bg-white shadow-sm open:shadow-md"
+>
+  <summary
+    class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-cinzel text-lg text-darkest-blue marker:content-none md:text-xl"
+  >
+    <span>{title}</span>
+    <svg
+      class="h-5 w-5 shrink-0 text-dark-blue transition-transform duration-300 group-open:rotate-180"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+        clip-rule="evenodd"></path>
+    </svg>
+  </summary>
+  <div
+    class="space-y-4 px-5 pt-1 pb-5 font-epilogue text-base leading-relaxed text-darkest-blue md:text-lg"
+  >
+    <slot />
+  </div>
+</details>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

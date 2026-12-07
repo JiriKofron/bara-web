@@ -12,6 +12,7 @@ export default defineConfig([
       '**/build/**',
       '**/public/**',
       '**/.astro/**',
+      '**/.vercel/**',
       '**/.vscode/**',
       '**/*.astro',
     ],

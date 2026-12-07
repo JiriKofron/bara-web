@@ -13,7 +13,31 @@ export async function GET() {
       priority: '0.8',
     },
     {
-      url: 'https://psenicova.cz/kontakt',
+      url: 'https://psenicova.cz/psychoterapie',
+      lastmod: new Date().toISOString(),
+      changefreq: 'monthly',
+      priority: '0.9',
+    },
+    {
+      url: 'https://psenicova.cz/supervize',
+      lastmod: new Date().toISOString(),
+      changefreq: 'monthly',
+      priority: '0.9',
+    },
+    {
+      url: 'https://psenicova.cz/cenik',
+      lastmod: new Date().toISOString(),
+      changefreq: 'monthly',
+      priority: '0.7',
+    },
+    {
+      url: 'https://psenicova.cz/podminky',
+      lastmod: new Date().toISOString(),
+      changefreq: 'monthly',
+      priority: '0.6',
+    },
+    {
+      url: 'https://psenicova.cz/contact',
       lastmod: new Date().toISOString(),
       changefreq: 'monthly',
       priority: '0.8',

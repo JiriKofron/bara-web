@@ -2,22 +2,22 @@
 const cards = [
   {
     id: 0,
-    title: '15 let s lidmi v náročných situacích',
+    title: '18 let s lidmi',
     iconName: 'hand-heart',
   },
   {
     id: 1,
-    title: '3 roky terapeutické praxe',
+    title: '5 let praxe v psychoterapii',
     iconName: 'first-aid',
   },
   {
     id: 2,
-    title: '2000+ hodin s klienty',
+    title: 'přes 5000+ hod přímé práce s lidmi a týmy',
     iconName: 'armchair',
   },
   {
     id: 3,
-    title: '1000+ hodin vzděvání',
+    title: '1500+ hod vzdělávání',
     iconName: 'book',
   },
 ];
@@ -39,12 +39,12 @@ const iconComponents = await Promise.all(
 >
   {
     iconComponents.map(({ title, component: Icon }) => (
-      <li class="flex h-full w-full flex-col items-center justify-center gap-4 rounded-lg bg-dark-blue p-6 text-darkest-blue transition-colors hover:text-contract-red sm:h-64 sm:w-64">
-        <div class="h-24 w-24 md:h-32 md:w-32">
+      <li class="flex h-full w-full max-w-xs flex-col items-center justify-center gap-4 rounded-lg bg-dark-blue p-6 text-darkest-blue transition-colors hover:text-contract-red sm:min-h-72 sm:w-72">
+        <div class="h-24 w-24 md:h-28 md:w-28">
           <Icon class="h-full w-full fill-white" />
         </div>
 
-        <span class="text-center font-cinzel text-lg font-semibold text-white md:text-xl">
+        <span class="text-center font-cinzel text-base font-semibold text-white md:text-lg">
           {title}
         </span>
       </li>

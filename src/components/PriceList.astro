@@ -1,99 +1,117 @@
 ---
 const currentYear = new Date().getFullYear();
+
+const insurers = [
+  'VZP (111)',
+  'RBP (213)',
+  'ČPZP (205)',
+  'ZP MV ČR (211)',
+  'ZPŠ (209)',
+];
 ---
 
-<section class="w-full max-w-4xl mx-auto py-16 px-4">
-  <div class="text-center mb-12">
-    <h2 class="text-4xl font-cinzel text-darkest-blue mb-4">Ceník pro rok {currentYear}</h2>
-    <div class="w-24 h-1 bg-dark-blue mx-auto rounded-full"></div>
+<section class="mx-auto w-full max-w-4xl px-4 py-16">
+  <div class="mb-12 text-center">
+    <h1 class="mb-4 font-cinzel text-4xl text-darkest-blue">Ceník pro rok {currentYear}</h1>
+    <div class="mx-auto h-1 w-24 rounded-full bg-dark-blue"></div>
   </div>
 
-  <div class="grid gap-8 md:grid-cols-2">
-    <div class="price-card group">
-      <div
-        class="relative overflow-hidden rounded-lg bg-background-blue p-6 shadow-lg transition-all duration-300 hover:shadow-xl"
-      >
-        <div
-          class="absolute -right-12 -top-12 h-24 w-24 rotate-12 transform bg-light-blue opacity-20 transition-transform duration-300 group-hover:rotate-45"
-        >
-        </div>
-        <h3 class="text-2xl font-cinzel text-darkest-blue mb-4">Individuální konzultace</h3>
-        <div class="price-tag">
-          <span class="text-3xl font-bold text-dark-blue">1300 Kč</span>
-          <span class="text-darkest-blue opacity-70">/ 50 minut</span>
-        </div>
+  <div class="space-y-12">
+    <div>
+      <h2 class="mb-6 font-cinzel text-2xl text-darkest-blue">Psychoterapie</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-lg bg-white p-6 shadow-lg">
+          <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Individuální psychoterapie</h3>
+          <p class="mb-3 text-2xl font-bold text-dark-blue">
+            1 300 Kč <span class="text-base font-normal text-darkest-blue/70">/ 50 minut</span>
+          </p>
+          <p class="font-epilogue leading-relaxed text-darkest-blue">
+            Osobně v mé konzultovně v Praze 1 nebo online. Osobní setkání nabízím pouze v úterý, v
+            ostatních dnech je možné domluvit konzultaci online.
+          </p>
+        </article>
+
+        <article class="rounded-lg bg-white p-6 shadow-lg">
+          <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Skupinová a rodinná setkání</h3>
+          <p class="mb-3 text-2xl font-bold text-dark-blue">
+            1 500 Kč <span class="text-base font-normal text-darkest-blue/70">/ 60 minut</span>
+          </p>
+          <p class="font-epilogue leading-relaxed text-darkest-blue">
+            Setkání probíhají osobně v mé konzultovně v Praze 1.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-6 rounded-lg bg-white p-6 shadow-lg">
+        <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Příspěvky pojišťoven</h3>
+        <p class="mb-4 font-epilogue leading-relaxed text-darkest-blue">
+          Na psychoterapeutická setkání je možné čerpat příspěvky z preventivních programů vybraných
+          zdravotních pojišťoven, vždy podle jejich aktuálních podmínek:
+        </p>
+        <ul class="grid gap-2 font-epilogue text-darkest-blue sm:grid-cols-2">
+          {insurers.map(insurer => <li>{insurer}</li>)}
+        </ul>
       </div>
     </div>
 
-    <div class="price-card group">
-      <div
-        class="relative overflow-hidden rounded-lg bg-background-blue p-6 shadow-lg transition-all duration-300 hover:shadow-xl"
-      >
-        <div
-          class="absolute -right-12 -top-12 h-24 w-24 rotate-12 transform bg-light-blue opacity-20 transition-transform duration-300 group-hover:rotate-45"
-        >
-        </div>
-        <h3 class="text-2xl font-cinzel text-darkest-blue mb-4">Skupinová konzultace</h3>
-        <div class="price-tag">
-          <span class="text-3xl font-bold text-dark-blue">1500 Kč</span>
-          <span class="text-darkest-blue opacity-70">/ 50 minut</span>
-        </div>
-      </div>
-    </div>
+    <div>
+      <h2 class="mb-6 font-cinzel text-2xl text-darkest-blue">Supervize</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-lg bg-white p-6 shadow-lg">
+          <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Individuální supervize</h3>
+          <p class="mb-3 text-2xl font-bold text-dark-blue">
+            1 300 Kč <span class="text-base font-normal text-darkest-blue/70">/ 50 minut</span>
+          </p>
+          <p class="font-epilogue leading-relaxed text-darkest-blue">
+            Osobně v mé konzultovně v Praze 1 nebo online.
+          </p>
+        </article>
 
-    <div class="price-card group md:col-span-2">
-      <div
-        class="relative overflow-hidden rounded-lg bg-background-blue p-6 shadow-lg transition-all duration-300 hover:shadow-xl"
-      >
-        <div
-          class="absolute -right-12 -top-12 h-24 w-24 rotate-12 transform bg-light-blue opacity-20 transition-transform duration-300 group-hover:rotate-45"
-        >
-        </div>
-        <h3 class="text-2xl font-cinzel text-darkest-blue mb-4">
-          Konzultace s reflektujícím týmem
-        </h3>
-        <p class="text-darkest-blue opacity-80">
-          Po dohodě s Vámi mohu na konzultaci přizvat další odborníky a odbornice, kteří po jeho
-          skončení sdělí své postřehy. Mohou Vám tak nabídnout alternativní možnosti.
+        <article class="rounded-lg bg-white p-6 shadow-lg">
+          <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Týmová supervize</h3>
+          <p class="mb-3 text-2xl font-bold text-dark-blue">
+            1 500 Kč <span class="text-base font-normal text-darkest-blue/70">/ 60 minut</span>
+          </p>
+          <p class="font-epilogue leading-relaxed text-darkest-blue">
+            Doporučená délka setkání je 3 hodiny / 4 500 Kč. Setkání mohou probíhat online nebo
+            osobně. Za týmy ráda přijedu přímo do jejich organizace.
+          </p>
+        </article>
+
+        <article class="rounded-lg bg-white p-6 shadow-lg">
+          <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Úvodní supervizní seminář</h3>
+          <p class="mb-3 text-2xl font-bold text-dark-blue">
+            4 000 Kč <span class="text-base font-normal text-darkest-blue/70">/ 90 minut</span>
+          </p>
+          <p class="font-epilogue leading-relaxed text-darkest-blue">
+            Pro týmy, ve kterých supervize zatím není zavedená a které se s ní chtějí seznámit a
+            prakticky si ji vyzkoušet. Seminář může probíhat online nebo osobně.
+          </p>
+        </article>
+
+        <article class="rounded-lg bg-white p-6 shadow-lg">
+          <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Úvodní online setkání k supervizi</h3>
+          <p class="mb-3 text-2xl font-bold text-dark-blue">zdarma</p>
+          <p class="font-epilogue leading-relaxed text-darkest-blue">
+            Přibližně 30 minut. Pro vzájemné seznámení, ujasnění očekávání a možností spolupráce.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-6 rounded-lg bg-white p-6 shadow-lg">
+        <h3 class="mb-3 font-cinzel text-xl text-darkest-blue">Cestovné</h3>
+        <p class="font-epilogue leading-relaxed text-darkest-blue">
+          V rámci Prahy cestovné neúčtuji. Při cestách mimo Prahu účtuji 6 Kč/km a 200 Kč za hodinu
+          strávenou na cestě.
         </p>
       </div>
     </div>
   </div>
+
+  <p class="mx-auto mt-12 max-w-3xl text-center font-epilogue text-lg leading-relaxed text-darkest-blue">
+    Podrobnosti o objednávání, platbách, mlčenlivosti a ukončení spolupráce najdete v
+    <a href="/podminky" class="text-contract-red underline decoration-contract-red/40 underline-offset-4">
+      Podmínkách spolupráce
+    </a>.
+  </p>
 </section>
-
-<style>
-  .price-card {
-    perspective: 1000px;
-  }
-
-  .price-card > div {
-    transform-style: preserve-3d;
-    transition: transform 0.3s ease;
-  }
-
-  .price-card:hover > div {
-    transform: translateY(-5px) rotateX(2deg);
-  }
-
-  .price-tag {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  @keyframes float {
-    0% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-    100% {
-      transform: translateY(0px);
-    }
-  }
-
-  .price-card:hover .absolute {
-    animation: float 3s ease-in-out infinite;
-  }
-</style>

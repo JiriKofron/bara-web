@@ -31,3 +31,7 @@ resources/
 
 #vercel
 .vercel/
+
+
+#pnpm-store
+.pnpm-store/

@@ -1,0 +1,232 @@
+---
+import Shell from '@/layouts/shell.astro';
+import Accordion from '@/components/Accordion.astro';
+
+const insurers = ['VZP (111)', 'RBP (213)', 'ČPZP (205)', 'ZP MV ČR (211)', 'ZPŠ (209)'];
+---
+
+<Shell
+  title="Podmínky spolupráce | Barbora Pšenicová"
+  description="Co od sebe můžeme očekávat, jak budeme spolupracovat a jaká pravidla pomáhají vytvářet bezpečný prostor."
+>
+  <main class="mx-auto w-full max-w-3xl px-4 py-12">
+    <h1 class="mb-8 text-center font-cinzel text-4xl text-darkest-blue">Podmínky spolupráce</h1>
+
+    <div class="mb-10 font-epilogue text-lg leading-relaxed text-darkest-blue">
+      <p>
+        Věřím, že dobrá spolupráce stojí na vzájemné důvěře, respektu a jasných dohodách. Proto je
+        pro mě důležité, abychom od začátku věděli, co od sebe můžeme očekávat, jak budeme
+        spolupracovat a jaká pravidla nám pomohou vytvářet bezpečný prostor pro naši společnou
+        práci.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <Accordion title="Jak mě můžete kontaktovat?">
+        <p>
+          Pokud se se mnou chcete spojit nebo si domluvit konzultaci, napište mi prosím e-mail. Je to
+          nejspolehlivější způsob, jak mě zastihnout.
+        </p>
+        <p>
+          Vzhledem k charakteru své práce nemohu průběžně přijímat telefonní hovory ani reagovat na
+          všechny zmeškané hovory. Prosím proto, abyste mi nevolali ani neposílali SMS zprávy s
+          žádostmi o konzultace či jinými dotazy.
+        </p>
+        <p>
+          E-mail je hlavním způsobem naší komunikace, a to i během probíhající spolupráce. SMS zprávy
+          můžete využít pouze pro omluvu nebo zrušení již domluveného setkání.
+        </p>
+      </Accordion>
+
+      <Accordion title="Jak naše spolupráce začíná?">
+        <p>
+          Na prvním setkání se především poznáme, probereme vaše očekávání a společně zjistíme, zda
+          vám můj způsob práce vyhovuje.
+        </p>
+        <p>
+          Pokud se rozhodneme pokračovat, uzavíráme smlouvu o spolupráci, ve které si vyjasníme
+          základní podmínky, práva a povinnosti i praktické záležitosti.
+        </p>
+        <p>
+          V případě supervize společně uzavíráme supervizní kontrakt, ve kterém se domlouváme na
+          zakázce, cílech, rolích jednotlivých účastníků, pravidlech důvěrnosti a způsobu
+          vyhodnocování spolupráce. U týmové supervize je pro mě důležité zohlednit očekávání
+          zadavatele i samotného týmu.
+        </p>
+        <p>
+          Pro zájemce o supervizi nabízím také úvodní online setkání v délce přibližně 30 minut
+          zdarma, během kterého si můžeme ujasnit očekávání a možnosti spolupráce.
+        </p>
+      </Accordion>
+
+      <Accordion title="Jak dlouho budeme spolupracovat?">
+        <p>
+          Délku a frekvenci setkávání domlouváme společně podle vašich potřeb, očekávání a možností.
+          Někdy může být užitečná krátkodobá spolupráce zaměřená na konkrétní téma, jindy dává větší
+          smysl dlouhodobější setkávání.
+        </p>
+        <p>
+          Nemusíte předem vědět, kolik setkání budete potřebovat. Průběžně se můžeme vracet k tomu,
+          zda vám naše spolupráce pomáhá, jestli se mění vaše potřeby a co případně potřebujete
+          jinak.
+        </p>
+        <p>
+          U supervize se na předpokládané délce, frekvenci a způsobu vyhodnocování spolupráce
+          domlouváme v rámci kontraktu.
+        </p>
+      </Accordion>
+
+      <Accordion title="Kolik moje služby stojí?">
+        <h2 class="font-cinzel text-2xl">Psychoterapie</h2>
+        <div>
+          <h3 class="font-cinzel text-xl">Individuální psychoterapie</h3>
+          <p class="text-xl font-semibold text-dark-blue">50 minut / 1 300 Kč</p>
+          <p>Osobně v mé konzultovně v Praze 1 nebo online.</p>
+          <p>
+            Osobní setkání nabízím pouze v úterý, v ostatních dnech je možné domluvit konzultaci
+            online.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl">Skupinová a rodinná setkání</h3>
+          <p class="text-xl font-semibold text-dark-blue">60 minut / 1 500 Kč</p>
+          <p>Setkání probíhají osobně v mé konzultovně v Praze 1.</p>
+        </div>
+        <div>
+          <p>
+            Na psychoterapeutická setkání je možné čerpat příspěvky z preventivních programů
+            vybraných zdravotních pojišťoven, vždy podle jejich aktuálních podmínek:
+          </p>
+          <ul class="list-disc space-y-1 pl-5">
+            {insurers.map(insurer => <li>{insurer}</li>)}
+          </ul>
+        </div>
+
+        <h2 class="pt-2 font-cinzel text-2xl">Supervize</h2>
+        <div>
+          <h3 class="font-cinzel text-xl">Individuální supervize</h3>
+          <p class="text-xl font-semibold text-dark-blue">50 minut / 1 300 Kč</p>
+          <p>Osobně v mé konzultovně v Praze 1 nebo online.</p>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl">Týmová supervize</h3>
+          <p class="text-xl font-semibold text-dark-blue">60 minut / 1 500 Kč</p>
+          <p>Doporučená délka setkání je 3 hodiny / 4 500 Kč.</p>
+          <p>
+            Setkání mohou probíhat online nebo osobně. Za týmy ráda přijedu přímo do jejich
+            organizace.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl">Úvodní supervizní seminář</h3>
+          <p class="text-xl font-semibold text-dark-blue">90 minut / 4 000 Kč</p>
+          <p>
+            Pro týmy, ve kterých supervize zatím není zavedená a které se s ní chtějí seznámit a
+            prakticky si ji vyzkoušet.
+          </p>
+          <p>Seminář může probíhat online nebo osobně.</p>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl">Úvodní online setkání k supervizi</h3>
+          <p class="text-xl font-semibold text-dark-blue">Přibližně 30 minut / zdarma</p>
+          <p>Pro vzájemné seznámení, ujasnění očekávání a možností spolupráce.</p>
+        </div>
+        <div>
+          <h3 class="font-cinzel text-xl">Cestovné</h3>
+          <p>
+            V rámci Prahy cestovné neúčtuji. Při cestách mimo Prahu účtuji 6 Kč/km a 200 Kč za hodinu
+            strávenou na cestě.
+          </p>
+        </div>
+      </Accordion>
+
+      <Accordion title="Jak probíhá platba a rušení termínů?">
+        <p>
+          Konzultace jsou placené podle aktuálního ceníku. Platba probíhá výhradně bezhotovostně,
+          bankovním převodem na základě vystavené faktury.
+        </p>
+        <p>
+          Domluvené setkání můžete bezplatně zrušit nejpozději 48 hodin před jeho začátkem, a to
+          e-mailem nebo SMS zprávou. Při pozdějším zrušení nebo neúčasti účtuji storno poplatek ve
+          výši celé ceny domluveného setkání.
+        </p>
+        <p>
+          U pravidelné týmové supervize mohou být podmínky rušení termínů upraveny v supervizním
+          kontraktu.
+        </p>
+      </Accordion>
+
+      <Accordion title="Jak je to s důvěrností a mlčenlivostí?">
+        <p>Důvěra, respekt a mlčenlivost jsou pro mě základem psychoterapeutické i supervizní práce.</p>
+        <p>
+          Se vším, co během našich setkání sdílíte, zacházím jako s důvěrnými informacemi. Informace
+          o vás ani o obsahu našich rozhovorů nesděluji dalším osobám bez vašeho souhlasu, s výjimkou
+          situací, kdy mi povinnost poskytnout informace ukládá zákon.
+        </p>
+        <p>
+          Svoji odbornou práci také pravidelně reflektuji v rámci vlastní supervize a odborného
+          vzdělávání. Pokud při tom pracuji s tématy z praxe, dbám na ochranu vaší identity a
+          důvěrnosti sdílených informací.
+        </p>
+        <p>
+          U týmové supervize společně nastavujeme pravidla důvěrnosti tak, aby bylo všem zúčastněným
+          jasné, jak se zachází s informacemi ze setkání a co případně může být sdíleno se
+          zadavatelem supervize.
+        </p>
+      </Accordion>
+
+      <Accordion title="Jakými etickými pravidly se řídím?">
+        <p>Ve své práci se řídím etickými principy psychoterapeutické a supervizní profese.</p>
+        <p>
+          Jsem členkou České asociace pro psychoterapii a při své psychoterapeutické práci dodržuji
+          její etický kodex, vycházející z principů Evropské asociace pro psychoterapii (EAP).
+        </p>
+        <p>
+          Zároveň absolvuji dlouhodobý supervizní výcvik Českého institutu pro supervizi (ČIS),
+          jehož jsem kandidátní členkou, a při supervizní práci se řídím etickými zásadami a
+          profesními standardy, ke kterým se ČIS hlásí.
+        </p>
+        <p>
+          Důležité jsou pro mě zejména respekt k důstojnosti a autonomii člověka, ochrana
+          důvěrnosti, odpovědnost za vlastní odbornou práci, průběžné vzdělávání a jasné vymezení
+          profesních rolí a hranic.
+        </p>
+      </Accordion>
+
+      <Accordion title="Jak můžeme spolupráci ukončit?">
+        <p>
+          Spolupráci můžete ukončit kdykoli, pokud cítíte, že už pro vás není užitečná, potřebujete
+          změnu nebo z jakéhokoli jiného důvodu nechcete pokračovat.
+        </p>
+        <p>
+          Budu ráda, pokud si ukončení spolupráce řekneme během společného setkání. Věřím, že i
+          způsob, jakým spolupráci uzavíráme, může být její důležitou součástí. Můžeme se společně
+          ohlédnout za tím, co vám přinesla, co se podařilo a co si z ní odnášíte.
+        </p>
+        <p>
+          Závěrečné setkání ale není podmínkou ukončení spolupráce. Pokud se rozhodnete skončit bez
+          něj, budu vaše rozhodnutí respektovat.
+        </p>
+        <p>
+          Stejně tak se může stát, že z odborných nebo jiných důvodů navrhnu ukončení spolupráce já.
+          V takovém případě se s vámi pokusím situaci otevřeně probrat, vysvětlit své důvody a podle
+          možností doporučit další vhodnou podporu.
+        </p>
+        <p>U týmové supervize se ukončení spolupráce řídí také podmínkami sjednaného kontraktu.</p>
+      </Accordion>
+    </div>
+
+    <div class="mt-10 space-y-4 font-epilogue text-lg leading-relaxed text-darkest-blue">
+      <h2 class="font-cinzel text-2xl">Máte otázky k podmínkám spolupráce?</h2>
+      <p>
+        Pokud vám cokoli není jasné nebo potřebujete něco probrat,
+        <a
+          href="/contact"
+          class="text-contract-red underline decoration-contract-red/40 underline-offset-4"
+          >napište mi</a
+        >. Věřím, že otevřená komunikace a vzájemná dohoda jsou důležité od prvního kontaktu až po
+        naše poslední setkání.
+      </p>
+    </div>
+  </main>
+</Shell>

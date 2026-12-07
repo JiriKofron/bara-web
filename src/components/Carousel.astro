@@ -1,4 +1,5 @@
 ---
+import '@splidejs/splide/css';
 import unwantedBurden from '@/images/carousel/unwanted_burden.webp';
 import difficulties from '@/images/carousel/difficulties.webp';
 import relationship from '@/images/carousel/relationship.webp';
@@ -9,6 +10,7 @@ import addiction from '@/images/carousel/addiction.webp';
 import violence from '@/images/carousel/violence.webp';
 import loss from '@/images/carousel/loss.webp';
 import identity from '@/images/carousel/identity.webp';
+import hardMoments from '@/images/carousel/A_textured,_collage-style_digital_illustration_dep2.webp';
 
 const slides = [
   {
@@ -43,7 +45,7 @@ const slides = [
   },
   {
     id: 6,
-    text: 'bojují se závislosti',
+    text: 'bojují se závislostí',
     image: addiction,
   },
   {
@@ -60,6 +62,21 @@ const slides = [
     id: 9,
     text: 'řeší svou identitu, zabývají se queer tématy',
     image: identity,
+  },
+  {
+    id: 10,
+    text: 'mají konflikt v týmu',
+    image: relationship,
+  },
+  {
+    id: 11,
+    text: 'potřebují tým podpořit',
+    image: direction,
+  },
+  {
+    id: 12,
+    text: 'zažívají náročné momenty',
+    image: hardMoments,
   },
 ];
 ---
@@ -89,33 +106,40 @@ const slides = [
 </div>
 
 <script>
-  import '@splidejs/splide/css';
   import Splide from '@splidejs/splide';
 
-  document.addEventListener('astro:page-load', () => {
-    const carousel = document.querySelector('.splide');
-    if (carousel) {
-      new Splide('.splide', {
-        type: 'loop',
-        perPage: 4,
-        breakpoints: {
-          640: {
-            perPage: 1,
-          },
-        },
-        perMove: 1,
-        gap: '2rem',
-        pagination: false,
-        arrows: false,
-        autoplay: true,
-        interval: 4000,
-        pauseOnHover: false,
-        pauseOnFocus: false,
-        pauseOnScroll: false,
-        pauseOnMouseEnter: false,
-        pauseOnMouseLeave: false,
-      }).mount();
-    }
+  let splide: Splide | undefined;
+
+  const options = {
+    type: 'loop' as const,
+    perPage: 4,
+    breakpoints: {
+      640: {
+        perPage: 1,
+      },
+    },
+    perMove: 1,
+    gap: '2rem',
+    pagination: false,
+    arrows: false,
+    autoplay: true,
+    interval: 4000,
+    pauseOnHover: false,
+    pauseOnFocus: false,
+  };
+
+  function mountCarousel() {
+    const carousel = document.querySelector<HTMLElement>('.splide');
+    if (!carousel || carousel.classList.contains('is-initialized')) return;
+
+    splide = new Splide(carousel, options);
+    splide.mount();
+  }
+
+  document.addEventListener('astro:page-load', mountCarousel);
+  document.addEventListener('astro:before-swap', () => {
+    splide?.destroy();
+    splide = undefined;
   });
 </script>
 
